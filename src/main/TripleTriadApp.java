@@ -33,7 +33,6 @@ public class TripleTriadApp extends Application {
     private Carta cartaSelecionada = null;
     private Carta cartaSwapJ1 = null;
 
-    // 1 = J1 escolhe carta do J2 (Swap) | 2 = J2 escolhe carta do J1 (Swap) | 3 = Jogo normal
     private int fase = 1;
     private boolean encerrado = false;
 
@@ -66,7 +65,7 @@ public class TripleTriadApp extends Application {
         tela.setPadding(new Insets(15));
         tela.setStyle("-fx-background-color: #1e1e2e;");
 
-        // TOPO: Título, Placar e Mensagem de turno/regra
+
         titulo.setStyle("-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;");
         placar.setStyle("-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;");
         mensagem.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #facc15;");
@@ -76,7 +75,7 @@ public class TripleTriadApp extends Application {
         topo.setPadding(new Insets(0, 0, 10, 0));
         tela.setTop(topo);
 
-        // CENTRO: Grade 3x3 do tabuleiro
+
         GridPane gridpane = new GridPane();
         gridpane.setHgap(8);
         gridpane.setVgap(8);
@@ -84,7 +83,7 @@ public class TripleTriadApp extends Application {
         criarCasas(gridpane);
         tela.setCenter(gridpane);
 
-        // ESQUERDA e DIREITA: Mãos dos jogadores (regra All Open)
+
         boxMaoJ1.setAlignment(Pos.CENTER);
         boxMaoJ1.setPrefWidth(170);
         boxMaoJ2.setAlignment(Pos.CENTER);
@@ -92,7 +91,7 @@ public class TripleTriadApp extends Application {
         tela.setLeft(boxMaoJ1);
         tela.setRight(boxMaoJ2);
 
-        // BASE: Botão Reiniciar (igual ao laboratório)
+
         Button btnReiniciar = new Button("Reiniciar");
         btnReiniciar.setPrefSize(140, 40);
         btnReiniciar.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
@@ -130,7 +129,7 @@ public class TripleTriadApp extends Application {
             return;
         }
 
-        // Regra SWAP: J1 escolhe uma carta da mão do J2
+
         if (fase == 1 && donoDaMao == jogo.getJogador2()) {
             cartaSwapJ1 = carta;
             fase = 2;
@@ -138,7 +137,7 @@ public class TripleTriadApp extends Application {
             return;
         }
 
-        // Regra SWAP: J2 escolhe uma carta da mão do J1 e efetua a troca
+
         if (fase == 2 && donoDaMao == jogo.getJogador1()) {
             jogo.trocarCartas(cartaSwapJ1, carta);
             fase = 3;
@@ -146,7 +145,7 @@ public class TripleTriadApp extends Application {
             return;
         }
 
-        // Jogo normal: só pode selecionar carta da própria mão
+
         if (fase == 3 && donoDaMao == jogadorAtual) {
             cartaSelecionada = carta;
             atualizarTela();
@@ -158,7 +157,7 @@ public class TripleTriadApp extends Application {
             return;
         }
 
-        // Se a posição já estiver ocupada, realizarJogada retorna false e nada acontece
+
         boolean jogadaValida = jogo.realizarJogada(jogadorAtual, cartaSelecionada, linha, coluna);
         if (!jogadaValida) {
             return;
@@ -166,13 +165,12 @@ public class TripleTriadApp extends Application {
 
         cartaSelecionada = null;
 
-        // Verifica se o tabuleiro encheu (9 cartas)
+
         if (!jogo.continuarJogo()) {
             int p1 = jogo.getJogador1().getPontos();
             int p2 = jogo.getJogador2().getPontos();
 
             if (p1 == p2) {
-                // Regra SUDDEN DEATH: empate inicia nova rodada automaticamente
                 jogo.reiniciarSuddenDeath();
                 fase = 1;
                 cartaSwapJ1 = null;
@@ -194,18 +192,16 @@ public class TripleTriadApp extends Application {
             return;
         }
 
-        // Troca o jogador da vez
+
         jogadorAtual = (jogadorAtual == jogo.getJogador1()) ? jogo.getJogador2() : jogo.getJogador1();
         atualizarTela();
     }
 
     private void atualizarTela() {
-        // Atualiza placar
         placar.setText(jogo.getJogador1().getNome() + " (Azul): " + jogo.getJogador1().getPontos()
                 + "   x   "
                 + jogo.getJogador2().getPontos() + " :" + jogo.getJogador2().getNome() + " (Vermelho)");
 
-        // Atualiza mensagem da vez (se não acabou)
         if (!encerrado) {
             if (fase == 1) {
                 mensagem.setText("SWAP: Jogador 1, clique em uma carta do Jogador 2 para pegar.");
@@ -220,11 +216,11 @@ public class TripleTriadApp extends Application {
             }
         }
 
-        // Atualiza as duas mãos
+
         atualizarMao(boxMaoJ1, jogo.getJogador1(), "#60a5fa");
         atualizarMao(boxMaoJ2, jogo.getJogador2(), "#f87171");
 
-        // Atualiza as 9 casas do tabuleiro
+
         Carta[][] matriz = jogo.getMatriz();
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
@@ -271,7 +267,7 @@ public class TripleTriadApp extends Application {
         StackPane painel = new StackPane();
         painel.setPrefSize(largura, altura);
 
-        // Carrega a imagem em resources/imagens/<nome>.png
+
         InputStream imgStream = getClass().getResourceAsStream("/imagens/" + c.nome + ".png");
         if (imgStream != null) {
             ImageView img = new ImageView(new Image(imgStream));
@@ -281,7 +277,7 @@ public class TripleTriadApp extends Application {
             painel.getChildren().add(img);
         }
 
-        // Valores direcionais (10 vira 'A')
+
         Label cima = criarNumero(c.cima);
         Label baixo = criarNumero(c.baixo);
         Label esq = criarNumero(c.esquerdo);
