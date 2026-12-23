@@ -135,7 +135,41 @@ public class Tabuleiro {
 	}
 
 
-	
+	public void trocarCartas(Carta cartaDoJ2ParaJ1, Carta cartaDoJ1ParaJ2) {
+		jogador1.getMao().remove(cartaDoJ1ParaJ2);
+		jogador2.getMao().remove(cartaDoJ2ParaJ1);
+
+		jogador1.getMao().add(cartaDoJ2ParaJ1);
+		jogador2.getMao().add(cartaDoJ1ParaJ2);
+
+		atribuirDono();
+	}
+
+	public boolean realizarJogada(Jogador jogadorAtual, Carta carta, int linha, int coluna) {
+		if (colocarCarta(carta, linha, coluna)) {
+			jogadorAtual.getMao().remove(carta);
+			int capturas = verificarCapturas(linha, coluna, carta.dono);
+
+			if (jogadorAtual == jogador1) {
+				jogador2.setPontos(jogador2.getPontos() - capturas);
+			} else {
+				jogador1.setPontos(jogador1.getPontos() - capturas);
+			}
+			jogadorAtual.setPontos(jogadorAtual.getPontos() + capturas);
+			return true;
+		}
+		return false;
+	}
+
+	public void reiniciarSuddenDeath() {
+		this.matriz = new Carta[3][3];
+		this.novoBaralho = new Baralho();
+		this.jogador1.setMao(novoBaralho.embaralhar());
+		this.jogador2.setMao(novoBaralho.embaralhar());
+		this.jogador1.setPontos(5);
+		this.jogador2.setPontos(5);
+		atribuirDono();
+	}
 
 	
 	
