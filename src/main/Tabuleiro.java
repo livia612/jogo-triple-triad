@@ -76,7 +76,6 @@ public class Tabuleiro {
 	            if (!vizinha.dono.equals(dono) && cartaAtual.cima > vizinha.baixo) {
 	                vizinha.dono = dono;
 	                capturas++;
-	                System.out.println("CAPTUROU a carta de CIMA");
 	                capturas += verificarCapturas(linha - 1, coluna, dono);
 	            }
 	        }
@@ -85,7 +84,6 @@ public class Tabuleiro {
 	            if (!vizinha.dono.equals(dono) && cartaAtual.baixo > vizinha.cima) {
 	                vizinha.dono = dono;
 	                capturas++;
-	                System.out.println("CAPTUROU a carta de BAIXO");
 	                capturas += verificarCapturas(linha + 1, coluna, dono);
 	            }
 	        }
@@ -94,7 +92,6 @@ public class Tabuleiro {
 	            if (!vizinha.dono.equals(dono) && cartaAtual.esquerdo > vizinha.direito) {
 	                vizinha.dono = dono;
 	                capturas++;
-	                System.out.println("CAPTUROU a carta da ESQUERDA");
 	                capturas += verificarCapturas(linha, coluna - 1, dono);
 	            }
 	        }
@@ -103,7 +100,6 @@ public class Tabuleiro {
 	            if (!vizinha.dono.equals(dono) && cartaAtual.direito > vizinha.esquerdo) {
 	                vizinha.dono = dono;
 	                capturas++;
-	                System.out.println("CAPTUROU a carta da DIREITA");
 	                capturas += verificarCapturas(linha, coluna + 1, dono);
 	            }
 	        }

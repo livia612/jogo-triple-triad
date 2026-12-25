@@ -193,7 +193,11 @@ public class TripleTriadApp extends Application {
         }
 
 
-        jogadorAtual = (jogadorAtual == jogo.getJogador1()) ? jogo.getJogador2() : jogo.getJogador1();
+        if (jogadorAtual == jogo.getJogador1()) {
+            jogadorAtual = jogo.getJogador2();
+        } else {
+            jogadorAtual = jogo.getJogador1();
+        }
         atualizarTela();
     }
 
